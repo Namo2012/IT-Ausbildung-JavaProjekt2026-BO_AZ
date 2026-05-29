@@ -1,14 +1,6 @@
 # BO_AZ
-Namo Aziz und Mouamen Boukay
-
-
-## The app has 6 packages:
-• wallet.app has a Main class to start the program
-• wallet.model has the data classes with attributes, getters and setters
-• wallet.repository has the user list
-• wallet.service has service classes with logic to work with the model, used by ConsoleMenu
-• wallet.ui has ConsoleMenu to control the program
-• wallet.database will not be used yet
+#test
+Namo Aziz Mouamen Boukay
 
 
 ## Getting started
