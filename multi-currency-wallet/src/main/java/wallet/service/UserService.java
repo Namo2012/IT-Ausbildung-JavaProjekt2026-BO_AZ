@@ -4,6 +4,7 @@ import java.util.List;
 import wallet.model.User;
 import wallet.model.Wallet;
 import wallet.repository.UserRepository;
+import wallet.repository.WalletRepository;
 
 public class UserService {
 	private UserRepository userRepository = new UserRepository();

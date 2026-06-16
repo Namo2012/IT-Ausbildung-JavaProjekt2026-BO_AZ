@@ -35,9 +35,8 @@ public class CurrencyBalanceRepository {
 				String currency_code = resultSet.getString("currency_code");
 				double amount = resultSet.getDouble("amount");
 				CurrencyBalance balance = new CurrencyBalance();
-				balance.setId(id);
-				balance.setId(id);
-				balance.setCurrency_code(currency_code);
+								balance.setId(id);
+				balance.setCurrency(currency_code);
 				balance.setAmount(amount);
 				balances.add(balance);
 			}

@@ -55,9 +55,6 @@ public class ConsoleMenu {
 				System.out.println(exchangeService.convert(amount, rate));
 			} else if (zahl == 6) {
 				System.out.println("walletIDs:");
-				for (Wallet wallet : walletService.getWallets()) {
-					System.out.print(wallet.getId());
-				}
 			} else if (zahl == 0) {
 				System.out.println("Programm wird beendet");
 				break;
