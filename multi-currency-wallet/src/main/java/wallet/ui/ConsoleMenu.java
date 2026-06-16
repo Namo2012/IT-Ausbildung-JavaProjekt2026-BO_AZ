@@ -28,7 +28,7 @@ public class ConsoleMenu {
 				System.out.println("gib den namen nach dem gesucht werden soll");
 				String name = scan.nextLine();
 				User user = userService.getUser(name);
-				System.out.println(user.getId());
+				System.out.println("UserId = " + user.getId());
 			} else if (zahl == 3) {
 				System.out.println("um guthaben hinzuzufügen, gib als erstes den namen ein");
 				System.out.println("name: ");
