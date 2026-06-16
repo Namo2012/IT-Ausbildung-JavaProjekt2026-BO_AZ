@@ -8,7 +8,7 @@ public class ConsoleMenu {
 
 	public void start() {
 		System.out.println("1 Benutzer erstellen\r\n" + "2 Benutzer anzeigen\r\n" + "3 Geld hinzufügen\r\n"
-				+ "4 Guthaben anzeigen\r\n" + "5 Betrag umrechnen\r\n" + "6 Programm beenden");
+				+ "4 Guthaben anzeigen\r\n" + "5 Betrag umrechnen\r\n" + "6 wallet anzeigen\n" + "0 Programm beenden");
 
 		UserService userService = new UserService();
 		WalletService walletService = new WalletService();
@@ -54,6 +54,11 @@ public class ConsoleMenu {
 				scan.nextLine();
 				System.out.println(exchangeService.convert(amount, rate));
 			} else if (zahl == 6) {
+				System.out.println("walletIDs:");
+				for (Wallet wallet : walletService.getWallets()) {
+					System.out.print(wallet.getId());
+				}
+			} else if (zahl == 0) {
 				System.out.println("Programm wird beendet");
 				break;
 			} else {

@@ -1,12 +1,22 @@
 package wallet.model;
 
 public class CurrencyBalance {
+	private int id;
 	private Currency currency;
 	private double amount;
 
 	public CurrencyBalance(Currency currency, double amount) {
+		this.id = id;
 		this.currency = currency;
 		this.amount = amount;
+	}
+
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
 	}
 
 	public Currency getCurrency() {
