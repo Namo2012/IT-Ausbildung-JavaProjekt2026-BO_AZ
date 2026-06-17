@@ -9,6 +9,7 @@ public class ConsoleMenu {
 	public void start() {
 		System.out.println("1 Benutzer erstellen\r\n" + "2 Benutzer anzeigen\r\n" + "3 Geld hinzufügen\r\n"
 				+ "4 Guthaben anzeigen\r\n" + "5 Betrag umrechnen\r\n" + "6 wallet anzeigen\n" + "0 Programm beenden");
+		System.out.print("command: ");
 
 		UserService userService = new UserService();
 		WalletService walletService = new WalletService();
@@ -19,23 +20,23 @@ public class ConsoleMenu {
 			int zahl = scan.nextInt();
 			scan.nextLine();
 			if (zahl == 1) {
-				System.out.println("Gib deinen Namen ein:");
+				System.out.print("Gib deinen Namen ein: ");
 				String name = scan.nextLine();
 				userService.createUser(name);
 				User user = userService.getUser(name);
-				System.out.println("der user wurde mit der id" + user.getId() + " erstellt");
+				System.out.println("der user wurde mit der id " + user.getId() + " erstellt");
 			} else if (zahl == 2) {
-				System.out.println("gib den namen nach dem gesucht werden soll");
+				System.out.print("gib den namen nach dem gesucht werden soll: ");
 				String name = scan.nextLine();
 				User user = userService.getUser(name);
 				System.out.println("UserId = " + user.getId());
 			} else if (zahl == 3) {
 				System.out.println("um guthaben hinzuzufügen, gib als erstes den namen ein");
-				System.out.println("name: ");
+				System.out.print("name: ");
 				String name = scan.nextLine();
 				System.out.print("währung: ");
 				Currency currency = new Currency(scan.nextLine());
-				System.out.println("betrag: ");
+				System.out.print("betrag: ");
 				double amount = scan.nextDouble();
 				scan.nextLine();
 				User user = userService.getUser(name);

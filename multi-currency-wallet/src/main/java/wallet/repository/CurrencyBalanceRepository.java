@@ -10,9 +10,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CurrencyBalanceRepository {
-	public void saveCurrency() {
+	public void saveCurrency(CurrencyBalance balance, int walletId) {
 		Connection connection = DatabaseConnection.getConnection();
-		String sql = "insert into currency_balances(id, wallet_id, currency_code, amount)values(id, wallet.getId, currency.getName, CurrencyBalance.getAmount)";
+		String sql = "INSERT INTO currency_balances (id, wallet_id, currency_code, amount) VALUES (" + balance.getId()
+				+ ", " + walletId + ", '" + balance.getCurrency().getName() + "', " + balance.getAmount() + ")";
+
 		try {
 			Statement statement = connection.createStatement();
 			statement.executeUpdate(sql);
@@ -35,8 +37,8 @@ public class CurrencyBalanceRepository {
 				String currency_code = resultSet.getString("currency_code");
 				double amount = resultSet.getDouble("amount");
 				CurrencyBalance balance = new CurrencyBalance();
-								balance.setId(id);
-				balance.setCurrency(currency_code);
+				balance.setId(id);
+				balance.setCurrency(new Currency(currency_code));
 				balance.setAmount(amount);
 				balances.add(balance);
 			}

@@ -13,6 +13,7 @@ public class UserService {
 	public User createUser(String name) {
 		int id = userRepository.getUsers().size() + 1;
 		Wallet wallet = new Wallet();
+		wallet.setId(id);
 		User user = new User(id, name, wallet);
 		userRepository.addUser(user);
 		walletRepository.saveWallet(wallet, id);
