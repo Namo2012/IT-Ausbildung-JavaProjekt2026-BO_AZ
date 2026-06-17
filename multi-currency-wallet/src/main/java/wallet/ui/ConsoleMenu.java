@@ -5,17 +5,14 @@ import wallet.model.*;
 import wallet.service.*;
 
 public class ConsoleMenu {
-
 	public void start() {
-		System.out.println("1 Benutzer erstellen\r\n" + "2 Benutzer anzeigen\r\n" + "3 Geld hinzufügen\r\n"
-				+ "4 Guthaben anzeigen\r\n" + "5 Betrag umrechnen\r\n" + "6 wallet anzeigen\n" + "0 Programm beenden");
+		System.out.println("1 Benutzer erstellen\r\n" + "2 Benutzerdaten abrufen\r\n" + "3 Geld hinzufügen\r\n"
+				+ "4 Guthaben anzeigen\r\n" + "5 Betrag umrechnen\r\n" + "0 Programm beenden");
 		System.out.print("command: ");
-
 		UserService userService = new UserService();
 		WalletService walletService = new WalletService();
 		ExchangeService exchangeService = new ExchangeService();
 		Scanner scan = new Scanner(System.in);
-
 		while (true) {
 			int zahl = scan.nextInt();
 			scan.nextLine();
@@ -29,7 +26,7 @@ public class ConsoleMenu {
 				System.out.print("gib den namen nach dem gesucht werden soll: ");
 				String name = scan.nextLine();
 				User user = userService.getUser(name);
-				System.out.println("UserId = " + user.getId());
+				System.out.println("UserId = " + user.getId() + " | WalletId = " + user.getWallet().getId());
 			} else if (zahl == 3) {
 				System.out.println("um guthaben hinzuzufügen, gib als erstes den namen ein");
 				System.out.print("name: ");
@@ -54,14 +51,13 @@ public class ConsoleMenu {
 				double rate = scan.nextDouble();
 				scan.nextLine();
 				System.out.println(exchangeService.convert(amount, rate));
-			} else if (zahl == 6) {
-				System.out.println("walletIDs:");
 			} else if (zahl == 0) {
 				System.out.println("Programm wird beendet");
 				break;
 			} else {
-				System.out.println("ungültige eingabe");
+				System.out.println("Ungültige Eingabe");
 			}
+			System.out.print("command: ");
 		}
 	}
 }

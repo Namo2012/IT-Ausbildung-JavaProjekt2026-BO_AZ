@@ -1,6 +1,7 @@
 package wallet.repository;
 
 import wallet.model.Wallet;
+import wallet.model.Currency;
 import wallet.model.CurrencyBalance;
 import wallet.database.DatabaseConnection;
 import java.sql.Connection;
@@ -10,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CurrencyBalanceRepository {
-	public void saveCurrency(CurrencyBalance balance, int walletId) {
+	public void saveCurrencyBalance(CurrencyBalance balance, int walletId) {
 		Connection connection = DatabaseConnection.getConnection();
 		String sql = "INSERT INTO currency_balances (id, wallet_id, currency_code, amount) VALUES (" + balance.getId()
 				+ ", " + walletId + ", '" + balance.getCurrency().getName() + "', " + balance.getAmount() + ")";
@@ -47,5 +48,29 @@ public class CurrencyBalanceRepository {
 			System.out.println(e.getMessage());
 		}
 		return null;
+	}
+
+	public List<CurrencyBalance> getAllCurrencyBalances() {
+		Connection connection = DatabaseConnection.getConnection();
+		String sql = "SELECT * FROM currency_balances";
+		List<CurrencyBalance> balances = new ArrayList<>();
+
+		try {
+			Statement statement = connection.createStatement();
+			ResultSet resultSet = statement.executeQuery(sql);
+			while (resultSet.next()) {
+				int id = resultSet.getInt("id");
+				String currency_code = resultSet.getString("currency_code");
+				double amount = resultSet.getDouble("amount");
+				CurrencyBalance balance = new CurrencyBalance();
+				balance.setId(id);
+				balance.setCurrency(new Currency(currency_code));
+				balance.setAmount(amount);
+				balances.add(balance);
+			}
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+		return balances;
 	}
 }

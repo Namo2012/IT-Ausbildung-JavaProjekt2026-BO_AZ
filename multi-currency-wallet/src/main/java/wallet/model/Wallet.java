@@ -5,7 +5,12 @@ import java.util.List;
 
 public class Wallet {
 	private int id;
+	private int userId;
 	private List<CurrencyBalance> balances;
+
+	public Wallet() {
+		this.balances = new ArrayList<>();
+	}
 
 	public int getId() {
 		return id;
@@ -15,8 +20,12 @@ public class Wallet {
 		this.id = id;
 	}
 
-	public Wallet() {
-		this.balances = new ArrayList<>();
+	public int getUserId() {
+		return userId;
+	}
+
+	public void setUserId(int userId) {
+		this.userId = userId;
 	}
 
 	public void setBalances(List<CurrencyBalance> balances) {

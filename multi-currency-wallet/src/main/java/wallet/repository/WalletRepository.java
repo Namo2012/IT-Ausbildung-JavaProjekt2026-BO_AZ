@@ -27,14 +27,15 @@ public class WalletRepository {
 		List<Wallet> wallets = new ArrayList<>();
 		Connection connection = DatabaseConnection.getConnection();
 		String sql = "SELECT id, user_id FROM wallets";
-
 		try {
 			Statement statement = connection.createStatement();
 			ResultSet resultSet = statement.executeQuery(sql);
 			while (resultSet.next()) {
 				int id = resultSet.getInt("id");
+				int userId = resultSet.getInt("user_id");
 				Wallet wallet = new Wallet();
 				wallet.setId(id);
+				wallet.setUserId(userId);
 				wallets.add(wallet);
 			}
 		} catch (Exception e) {
