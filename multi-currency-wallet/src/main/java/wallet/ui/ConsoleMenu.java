@@ -34,8 +34,8 @@ public class ConsoleMenu {
 				System.out.print("währung: ");
 				Currency currency = new Currency(scan.nextLine());
 				System.out.print("betrag: ");
-				double amount = scan.nextDouble();
-				scan.nextLine();
+				String amountInput = scan.nextLine().replace(",", ".");
+				double amount = Double.parseDouble(amountInput);
 				User user = userService.getUser(name);
 				walletService.addMoney(user.getWallet(), currency, amount);
 			} else if (zahl == 4) {
@@ -44,13 +44,25 @@ public class ConsoleMenu {
 				User user = userService.getUser(name);
 				walletService.showBalances(user.getWallet());
 			} else if (zahl == 5) {
+				System.out.print("name: ");
+				String name = scan.nextLine();
+				User user = userService.getUser(name);
+
+				System.out.print("von währung: ");
+				Currency fromCurrency = new Currency(scan.nextLine());
+
+				System.out.print("zu währung: ");
+				Currency toCurrency = new Currency(scan.nextLine());
+
 				System.out.print("betrag: ");
-				double amount = scan.nextDouble();
-				scan.nextLine();
+				String amountInput = scan.nextLine().replace(",", ".");
+				double amount = Double.parseDouble(amountInput);
+
 				System.out.print("rate: ");
-				double rate = scan.nextDouble();
-				scan.nextLine();
-				System.out.println(exchangeService.convert(amount, rate));
+				String rateInput = scan.nextLine().replace(",", ".");
+				double rate = Double.parseDouble(rateInput);
+
+				walletService.convertMoney(user.getWallet(), fromCurrency, toCurrency, amount, rate);
 			} else if (zahl == 0) {
 				System.out.println("Programm wird beendet");
 				break;
