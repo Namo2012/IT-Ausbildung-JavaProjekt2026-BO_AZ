@@ -11,7 +11,7 @@ import java.util.List;
 public class WalletRepository {
 	public void saveWallet(Wallet wallet, int userId) {
 		Connection connection = DatabaseConnection.getConnection();
-		String sql = "INSERT INTO wallets (id, user_id) VALUES (" + wallet.getId() + ", '" + userId + ")";
+		String sql = "INSERT INTO wallets (id, user_id) VALUES (" + wallet.getId() + ", '" + userId + "')";
 
 		try {
 			Statement statement = connection.createStatement();
@@ -26,7 +26,7 @@ public class WalletRepository {
 	public List<Wallet> loadWallets() {
 		List<Wallet> wallets = new ArrayList<>();
 		Connection connection = DatabaseConnection.getConnection();
-		String sql = "select * from wallets";
+		String sql = "SELECT id, user_id FROM wallets";
 
 		try {
 			Statement statement = connection.createStatement();
@@ -38,7 +38,7 @@ public class WalletRepository {
 				wallets.add(wallet);
 			}
 		} catch (Exception e) {
-			System.out.println("error\n" + e.getMessage);
+			System.out.println("error\n" + e.getMessage());
 		}
 		return wallets;
 	}
