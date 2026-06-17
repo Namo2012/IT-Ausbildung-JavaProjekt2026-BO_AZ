@@ -15,7 +15,6 @@ public class CurrencyBalanceRepository {
 		Connection connection = DatabaseConnection.getConnection();
 		String sql = "INSERT INTO currency_balances (id, wallet_id, currency_code, amount) VALUES (" + balance.getId()
 				+ ", " + walletId + ", '" + balance.getCurrency().getName() + "', " + balance.getAmount() + ")";
-
 		try {
 			Statement statement = connection.createStatement();
 			statement.executeUpdate(sql);
@@ -25,11 +24,22 @@ public class CurrencyBalanceRepository {
 		}
 	}
 
+	public void updateCurrencyBalance(CurrencyBalance balance) {
+		Connection connection = DatabaseConnection.getConnection();
+		String sql = "UPDATE currency_balances SET amount = " + balance.getAmount() + " WHERE id = " + balance.getId();
+		try {
+			Statement statement = connection.createStatement();
+			statement.executeUpdate(sql);
+			System.out.println("guthaben wurde aktualisiert");
+		} catch (Exception e) {
+			System.out.println("error" + e.getMessage());
+		}
+	}
+
 	public List<CurrencyBalance> getCurrencyBalancesByWalletId(int walletId) {
 		Connection connection = DatabaseConnection.getConnection();
 		String sql = "select*from currency_balances where wallet_id=" + walletId;
 		List<CurrencyBalance> balances = new ArrayList<>();
-
 		try {
 			Statement statement = connection.createStatement();
 			ResultSet resultSet = statement.executeQuery(sql);
@@ -54,7 +64,6 @@ public class CurrencyBalanceRepository {
 		Connection connection = DatabaseConnection.getConnection();
 		String sql = "SELECT * FROM currency_balances";
 		List<CurrencyBalance> balances = new ArrayList<>();
-
 		try {
 			Statement statement = connection.createStatement();
 			ResultSet resultSet = statement.executeQuery(sql);

@@ -4,7 +4,7 @@ public class Currency {
 	private String name;
 
 	public Currency(String name) {
-		this.name = name;
+		this.name = name.toUpperCase();
 	}
 
 	public String getName() {
@@ -12,6 +12,23 @@ public class Currency {
 	}
 
 	public void setName(String name) {
-		this.name = name;
+		this.name = name.toUpperCase();
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj) {
+			return true;
+		}
+		if (obj == null || getClass() != obj.getClass()) {
+			return false;
+		}
+		Currency other = (Currency) obj;
+		return name.equals(other.name);
+	}
+
+	@Override
+	public int hashCode() {
+		return name.hashCode();
 	}
 }
