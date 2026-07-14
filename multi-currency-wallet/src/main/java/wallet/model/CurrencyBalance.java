@@ -4,9 +4,7 @@ public class CurrencyBalance {
 	private int id;
 	private Currency currency;
 	private double amount;
-
-	public CurrencyBalance() {
-	}
+public CurrencyBalance() {}
 
 	public CurrencyBalance(int id, Currency currency, double amount) {
 		this.id = id;

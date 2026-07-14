@@ -5,6 +5,7 @@ public class Currency {
 
 	public Currency(String name) {
 		this.name = name.toUpperCase();
+		
 	}
 
 	public String getName() {
@@ -20,7 +21,7 @@ public class Currency {
 		if (this == obj) {
 			return true;
 		}
-		if (obj == null || getClass() != obj.getClass()) {
+		if (obj == null || this.getClass() != obj.getClass()) {
 			return false;
 		}
 		Currency other = (Currency) obj;

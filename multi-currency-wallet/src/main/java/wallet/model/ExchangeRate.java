@@ -1,14 +1,24 @@
 package wallet.model;
 
 public class ExchangeRate {
+	private int id;
 	private Currency fromCurrency;
 	private Currency toCurrency;
 	private double rate;
 
-	public ExchangeRate(Currency fromCurrency, Currency toCurrency, double rate) {
+	public ExchangeRate(int id, Currency fromCurrency, Currency toCurrency, double rate) {
+		this.id = id;
 		this.fromCurrency = fromCurrency;
 		this.toCurrency = toCurrency;
 		this.rate = rate;
+	}
+
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
 	}
 
 	public Currency getFromCurrency() {
@@ -34,5 +44,4 @@ public class ExchangeRate {
 	public void setRate(double rate) {
 		this.rate = rate;
 	}
-
 }

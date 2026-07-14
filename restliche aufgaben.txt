@@ -1,0 +1,1699 @@
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+ 
+FPJ 
+/Woche 3 
+/4.6 TransactionRepository erstellen 
+4.6 TransactionRepository erstellen
+Abschlussbedingungen
+Ziel
+Ich kann Änderungen am Wallet dokumentieren.
+ 
+Warum machen wir das?
+Jede wichtige Änderung im Wallet soll nachvollziehbar sein.
+Beispiele:
+Geld hinzufügen
+Währung umrechnen
+Diese Änderungen werden als Transaktionen gespeichert.
+ 
+Schritt-für-Schritt
+Schritt 1 – Klasse erstellen
+Erstelle im Package:
+wallet.repository
+die Klasse:
+TransactionRepository
+ 
+Schritt 2 – Methode zum Speichern erstellen
+Erstelle eine Methode:
+saveTransaction(...)
+Die Methode soll Transaktionen in der Tabelle:
+transactions
+speichern.
+Gespeichert werden:
+id
+wallet_id
+type
+from_currency
+to_currency
+amount
+created_at
+ 
+Schritt 3 – Typen definieren
+Nutze für type zum Beispiel:
+ADD_MONEY
+EXCHANGE
+ 
+Schritt 4 – WalletService anpassen
+Passe den WalletService an.
+Beim Hinzufügen von Geld:
+Transaktion speichern
+Beim Umrechnen:
+Transaktion speichern
+ 
+Schritt 5 – Funktion testen
+Teste:
+1. Geld hinzufügen
+2. Umrechnung durchführen
+Prüfe anschließend die Tabelle:
+transactions
+ 
+Erwartetes Ergebnis
+Transaktionen werden gespeichert.
+Änderungen am Wallet sind nachvollziehbar.
+ 
+Feature Branch
+feature/transaction-repository
+ 
+Abgabe
+Link zum Merge Request
+Aufgabenlösung hinzufügen
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Bisher wurden keine Aufgaben abgegeben
+Bewertungsstatus
+Nicht bewertet
+Zuletzt geändert
+-
+Abgabekommentare
+KommentareKommentare (0)
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+FPJ 
+/Woche 3 
+/4.7 Services mit Repository-Klassen verbinden 
+4.7 Services mit Repository-Klassen verbinden
+Abschlussbedingungen
+Ziel
+Ich kann Service-Klassen mit Repository-Klassen verbinden.
+ 
+Warum machen wir das?
+Die Anwendung soll nicht nur im Speicher arbeiten.
+Die Daten sollen dauerhaft gespeichert werden.
+Dafür müssen die Service-Klassen die Repository-Klassen verwenden.
+ 
+Schritt-für-Schritt
+Schritt 1 – UserService prüfen
+Prüfe:
+Beim Erstellen eines Users wird:
+• der User gespeichert
+• das Wallet gespeichert
+ 
+Schritt 2 – WalletService prüfen
+Prüfe:
+Beim Hinzufügen von Geld wird:
+• das Guthaben gespeichert
+• eine Transaktion gespeichert
+ 
+Schritt 3 – Daten beim Start laden
+Beim Start der Anwendung sollen geladen werden:
+• Benutzer
+• Wallets
+• Guthaben
+ 
+Schritt 4 – Test durchführen
+Teste:
+1. Benutzer erstellen
+2. Geld hinzufügen
+3. Programm beenden
+4. Programm neu starten
+Die Daten sollen weiterhin vorhanden sein.
+ 
+Erwartetes Ergebnis
+Die Anwendung arbeitet mit MySQL.
+Daten bleiben nach Neustarts erhalten.
+ 
+Feature Branch
+feature/service-repository-integration
+ 
+Abgabe
+Link zum Merge Request
+Aufgabenlösung hinzufügen
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Bisher wurden keine Aufgaben abgegeben
+Bewertungsstatus
+Nicht bewertet
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+ 
+FPJ 
+/Woche 4 
+/1. Überblick & Lernziele 
+1. Überblick & Lernziele
+Abschlussbedingungen
+In Woche 4 erweitert ihr eure Anwendung um eine externe Datenquelle.
+Die Wechselkurse werden nicht mehr fest im Code gespeichert.
+Stattdessen werden sie über eine API geladen.
+Bevor die API in Java genutzt wird, lernt ihr den Umgang mit APIs mit dem Tool Postman.
+Postman ermöglicht es, API Anfragen zu testen und Antworten zu analysieren.
+Ihr lernt:
+wie eine API Anfrage aufgebaut ist
+wie JSON Daten aussehen
+welche Informationen die API liefert
+Anschließend integriert ihr die API in eure Anwendung.
+Zusätzlich überarbeitet ihr eure Diagramme.
+Am Ende der Woche ist das Projekt vollständig.
+ 
+Am Ende der Woche kann ich 
+erklären, was eine API ist
+eine API mit Postman testen
+JSON Daten lesen
+API Daten in Java verwenden
+Wechselkurse dynamisch laden
+Diagramme aktualisieren
+Projekt fertigstellen
+Zuletzt geändert: Montag, 13. April 2026, 15:41
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+ 
+FPJ 
+/Woche 4 
+/API-Anfragen mit PowerShell (Barrierefrei) 
+API-Anfragen mit PowerShell (Barrierefrei)
+Abschlussbedingungen
+API-Anfragen müssen nicht zwingend mit Postman gemacht werden. Eine Alternative ist die PowerShell. PowerShell ist textbasiert und kann deshalb für blinde Nutzerinnen und Nutzer besser zugänglich sein.
+Beispiel-API
+https://open.er-api.com/v6/latest/USD
+Diese API liefert Wechselkurse zur Basiswährung USD.
+Das bedeutet: Die Werte zeigen, wie viel man für 1 US-Dollar in anderen Währungen bekommt.
+API-Anfrage senden
+$response = Invoke-RestMethod "https://open.er-api.com/v6/latest/USD"
+Invoke-RestMethod sendet die Anfrage an die API.
+Die Antwort wird in der Variable $response gespeichert.
+Antwort anzeigen
+$response
+Damit wird die komplette Antwort der API angezeigt.
+Einzelne Werte ausgeben
+"EUR: " + $response.rates.EUR
+"JPY: " + $response.rates.JPY
+$response.rates.EUR liest den Euro-Kurs aus.
+$response.rates.JPY liest den Yen-Kurs aus.
+Kompletter Beispielcode
+$response = Invoke-RestMethod "https://open.er-api.com/v6/latest/USD"
+
+"EUR: " + $response.rates.EUR
+"JPY: " + $response.rates.JPY
+Die genauen Werte können sich ändern, da Wechselkurse regelmäßig aktualisiert werden.
+Zuletzt geändert: Donnerstag, 11. Juni 2026, 10:12
+Fußbereich anzeigen
+
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+FPJ 
+/Woche 4 
+/4.1 Postman installieren 
+4.1 Postman installieren
+Abschlussbedingungen
+Ziel
+Ich kann Postman nutzen.
+ 
+Schritt-für-Schritt
+Installiere Postman.
+Starte Postman.
+ 
+Abgabe
+keine
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Diese Aufgabe benötigt keine Online-Abgabe
+Bewertungsstatus
+Nicht bewertet
+Fußbereich anzeigen
+
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+FPJ 
+/Woche 4 
+/4.2 API Anfrage testen 
+4.2 API Anfrage testen
+Abschlussbedingungen
+Ziel
+Ich kann eine API Anfrage senden.
+Ich kann eine JSON Antwort lesen.
+Ich kann wichtige Informationen in einer API Antwort finden.
+ 
+Warum machen wir das?
+In dieser Woche soll unser Programm aktuelle Wechselkurse aus dem Internet laden.
+Bevor wir dies in Java programmieren, möchten wir zuerst verstehen:
+• wie eine API funktioniert
+• wie eine Anfrage gesendet wird
+• wie die Antwort aussieht
+• welche Daten wir später in Java benötigen
+Dafür verwenden wir das Tool:
+Postman
+Postman wird häufig verwendet, um APIs zu testen.
+ 
+Schritt-für-Schritt
+Schritt 1 – Postman starten
+Starte Postman.
+Falls Postman noch nicht installiert ist, installiere es zuerst.
+ 
+Schritt 2 – Neue Anfrage erstellen
+Klicke auf:
+New
+Danach auf:
+HTTP Request
+Es öffnet sich eine neue Anfrage.
+ 
+Schritt 3 – GET Methode auswählen
+Links neben dem Eingabefeld befindet sich die HTTP Methode.
+Wähle:
+GET
+aus.
+ 
+Schritt 4 – URL eingeben
+Gib folgende URL ein:
+https://open.er-api.com/v6/latest/USD
+Die URL bedeutet:
+latest       → aktuelle Wechselkurse
+base=EUR     → Euro ist die Basiswährung
+ 
+Schritt 5 – Anfrage senden
+Klicke auf:
+Send
+Postman sendet nun die Anfrage.
+Nach kurzer Zeit erscheint die Antwort.
+ 
+Schritt 6 – Antwort untersuchen
+Die Antwort wird im unteren Bereich angezeigt.
+Die Antwort ist im Format:
+JSON
+JSON besteht aus:
+Schlüssel
+Werten
+Beispiel:
+{
+  "base": "EUR",
+  "rates": {
+    "USD": 1.1,
+    "JPY": 160
+  }
+}
+ 
+Schritt 7 – Wechselkurse finden
+Suche in der Antwort nach folgenden Währungen:
+USD
+JPY
+Notiere:
+• den USD Wechselkurs
+• den JPY Wechselkurs
+Frage:
+Wenn 1 EUR die Basis ist, wie viele USD entsprechen dann 1 EUR?
+Wie viele JPY entsprechen 1 EUR?
+ 
+Schritt 8 – Screenshot erstellen
+Erstelle einen Screenshot von:
+• der URL
+• der GET Methode
+• der JSON Antwort
+Speichere den Screenshot als:
+docs/postman-response.png
+im Repository.
+ 
+Schritt 9 – Ergebnis dokumentieren
+Erstelle zusätzlich eine Datei:
+docs/api-notes.txt
+Schreibe hinein:
+Basiswährung:
+EUR
+
+USD Wechselkurs:
+...
+
+JPY Wechselkurs:
+...
+ 
+Schritt 10 – Git Workflow
+Nutze den Feature Branch:
+feature/postman-test
+Commit erstellen.
+Push durchführen.
+Merge Request erstellen.
+Review durchführen lassen.
+Merge durchführen.
+Aufgabenlösung hinzufügen
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Bisher wurden keine Aufgaben abgegeben
+Bewertungsstatus
+Nicht bewertet
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+FPJ 
+/Woche 4 
+/4.3 API Struktur dokumentieren 
+4.3 API Struktur dokumentieren
+Abschlussbedingungen
+Ziel
+Ich kann JSON verstehen.
+ 
+Schritt-für-Schritt
+Erstelle Datei:
+docs/api-structure.txt
+Beschreibe:
+base
+rates
+USD Wert
+Feature Branch:
+feature/json-structure
+Commit erstellen.
+Merge Request erstellen.
+Review durchführen lassen.
+Merge durchführen.
+ 
+Abgabe
+Link zum Merge Request
+Aufgabenlösung hinzufügen
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Bisher wurden keine Aufgaben abgegeben
+Bewertungsstatus
+Nicht bewertet
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+ 
+FPJ 
+/Woche 4 
+/4.4 API Service Klasse erstellen 
+4.4 API Service Klasse erstellen
+Abschlussbedingungen
+Ziel
+Ich kann API-Logik in einer eigenen Klasse kapseln.
+ 
+Warum machen wir das?
+Bisher verwendet eure Anwendung feste Wechselkurse.
+In dieser Woche sollen die Wechselkurse aus einer API geladen werden.
+Damit die Anwendung übersichtlich bleibt, soll die API-Logik nicht direkt im Menü oder im ExchangeService stehen.
+Dafür erstellen wir eine eigene Klasse:
+ExchangeRateService
+Diese Klasse soll später dafür verantwortlich sein, Wechselkurse bereitzustellen.
+ 
+Schritt-für-Schritt
+Erstelle im Package:
+wallet.service
+die Klasse:
+ExchangeRateService
+Überlege:
+• Welche Aufgabe hat diese Klasse?
+• Welche Methoden werden später benötigt?
+• Welche Informationen müssen gespeichert werden?
+Lege bereits eine Konstante für die API-URL an.
+Verwende die API, die ihr bereits mit Postman getestet habt.
+Die Klasse muss in dieser Aufgabe noch keine fertigen Wechselkurse liefern.
+Wichtig ist zunächst die Vorbereitung einer sinnvollen Struktur.
+ 
+Erwartetes Ergebnis
+Die Klasse ExchangeRateService existiert.
+Die API-URL ist vorbereitet.
+Die Klasse besitzt bereits erste Methoden für den späteren API-Zugriff.
+ 
+Feature Branch
+feature/api-service
+ 
+Abgabe
+Link zum Merge Request
+Aufgabenlösung hinzufügen
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Bisher wurden keine Aufgaben abgegeben
+Bewertungsstatus
+Nicht bewertet
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+ 
+FPJ 
+/Woche 4 
+/4.5 API Anfrage in Java 
+4.5 API Anfrage in Java
+Abschlussbedingungen
+Ziel
+Ich kann eine HTTP-Anfrage aus Java heraus senden.
+ 
+Warum machen wir das?
+Bisher habt ihr die API mit Postman getestet.
+Nun soll dieselbe Anfrage direkt aus eurem Java-Programm gesendet werden.
+Dadurch kann eure Anwendung selbstständig aktuelle Wechselkurse abrufen.
+ 
+Schritt-für-Schritt
+Erweitere eure Klasse:
+ExchangeRateService
+Sende die gleiche Anfrage, die ihr bereits mit Postman getestet habt.
+Verwendet dazu die API:
+https://api.exchangerate.host/latest?base=EUR
+ 
+Hinweis 1 – Welche Java-Klassen könnten hilfreich sein?
+Für HTTP-Anfragen gibt es in Java bereits passende Klassen.
+Recherchiere beispielsweise:
+HttpClient
+HttpRequest
+HttpResponse
+Diese Klassen gehören zum Paket:
+java.net.http
+ 
+Hinweis 2 – Welche Art von Anfrage wird benötigt?
+Die API wird über eine:
+GET
+Anfrage aufgerufen.
+Genau dieselbe Methode habt ihr bereits in Postman verwendet.
+ 
+Hinweis 3 – Was soll zurückgegeben werden?
+Die API liefert eine Antwort im JSON-Format.
+Für diese Aufgabe reicht es zunächst aus, die vollständige Antwort als Text zu speichern.
+Beispiel:
+String responseBody
+ 
+Hinweis 4 – Testen
+Gebt die Antwort zunächst auf der Konsole aus.
+Prüft:
+• Wird eine Antwort empfangen?
+• Enthält die Antwort JSON?
+• Erkennt ihr die Werte, die ihr bereits in Postman gesehen habt?
+ 
+Hinweis 5 – Wo gehört diese Logik hin?
+Die HTTP-Anfrage soll nicht in:
+Main
+ConsoleMenu
+stehen.
+Sie gehört in:
+ExchangeRateService
+ 
+Hinweis 6 – Sinnvolle Methode
+Überlegt euch eine Methode, die die API-Antwort zurückliefert.
+Beispiel:
+getApiResponse()
+oder
+loadExchangeRates()
+Der genaue Name ist euch überlassen.
+ 
+Erwartetes Ergebnis
+Die Anwendung kann eine HTTPS-Anfrage senden.
+Die JSON-Antwort wird empfangen.
+Die Antwort kann auf der Konsole ausgegeben werden.
+Die Logik befindet sich in der Klasse:
+ExchangeRateService
+ 
+Feature Branch
+feature/api-request
+ 
+Git Workflow
+Commit erstellen.
+Push durchführen.
+Merge Request erstellen.
+Review durchführen lassen.
+Merge durchführen.
+ 
+Abgabe
+Link zum Merge Request
+Aufgabenlösung hinzufügen
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Bisher wurden keine Aufgaben abgegeben
+Bewertungsstatus
+Nicht bewertet
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+ 
+FPJ 
+/Woche 4 
+/4.6 JSON Werte lesen 
+4.6 JSON Werte lesen
+Abschlussbedingungen
+Ziel
+Ich kann Informationen aus einer JSON-Antwort auslesen.
+ 
+Warum machen wir das?
+Die API liefert viele Informationen.
+Für unsere Anwendung benötigen wir jedoch nur bestimmte Wechselkurse.
+Deshalb müssen die benötigten Daten aus der JSON-Antwort herausgelesen werden.
+ 
+Schritt-für-Schritt
+Verwende die JSON-Antwort aus der vorherigen Aufgabe.
+Untersuche erneut die Struktur der Antwort.
+Suche den Wechselkurs:
+EUR → USD
+Ermittle, an welcher Stelle dieser Wert gespeichert wird.
+Erweitere anschließend euren ExchangeRateService, sodass dieser Wert ausgelesen werden kann.
+Speichere den Wechselkurs in einer Variable.
+Gib den Wechselkurs testweise auf der Konsole aus.
+ 
+Hinweis 1 – JSON ist kein normaler String
+Die API liefert die Daten zunächst als Text.
+Beispiel:
+{
+    "success": true,
+    "base": "EUR",
+    "rates": {
+        "USD": 1.12,
+        "JPY": 163.5
+    }
+}
+Damit Java auf einzelne Werte zugreifen kann, muss dieser Text zunächst verarbeitet werden.
+ 
+Hinweis 2 – Verwende eine JSON-Bibliothek
+Java besitzt keine besonders komfortable eingebaute JSON-Verarbeitung.
+Verwendet deshalb eine Bibliothek.
+Eine häufig verwendete Bibliothek ist:
+Jackson
+Recherchiere beispielsweise:
+ObjectMapper
+JsonNode
+ 
+Hinweis 3 – Maven Dependency
+Falls ihr Jackson verwendet, müsst ihr die Bibliothek über Maven einbinden.
+Recherchiert:
+jackson-databind maven
+und ergänzt die passende Dependency in eurer pom.xml.
+ 
+Hinweis 4 – JSON schrittweise untersuchen
+Die Antwort besitzt mehrere Ebenen.
+Überlegt:
+Wo befindet sich "USD"?
+Liegt der Wert direkt im Hauptobjekt?
+Oder befindet er sich innerhalb von:
+rates
+Zeichnet euch die Struktur notfalls auf Papier auf.
+ 
+Hinweis 5 – Nicht sofort alles parsen
+Für diese Aufgabe reicht zunächst:
+EUR → USD
+Später können weitere Währungen ergänzt werden.
+Konzentriert euch zunächst auf einen funktionierenden Wechselkurs.
+ 
+Hinweis 6 – Testen
+Prüft:
+• Wird ein Wert gefunden?
+• Ist der Wert größer als 0?
+• Entspricht der Wert ungefähr dem Wert aus Postman?
+ 
+Erwartetes Ergebnis
+Der Wechselkurs EUR → USD wird aus der API-Antwort gelesen.
+Der Wert wird in einer Variable gespeichert.
+Der Wechselkurs wird auf der Konsole ausgegeben.
+Die JSON-Verarbeitung befindet sich in:
+ExchangeRateService
+ 
+Feature Branch
+feature/json-parse
+ 
+Git Workflow
+Commit erstellen.
+Push durchführen.
+Merge Request erstellen.
+Review durchführen lassen.
+Merge durchführen.
+ 
+Abgabe
+Link zum Merge Request
+Aufgabenlösung hinzufügen
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Bisher wurden keine Aufgaben abgegeben
+Bewertungsstatus
+Nicht bewertet
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+ 
+FPJ 
+/Woche 4 
+/4.7 API Umrechnung nutzen 
+4.7 API Umrechnung nutzen
+Abschlussbedingungen
+Ziel
+Ich kann API-Daten in meiner Anwendung nutzen.
+ 
+Warum machen wir das?
+Bisher wurden feste Wechselkurse verwendet.
+Nun sollen die aktuellen Wechselkurse aus der API genutzt werden.
+Dadurch arbeitet die Anwendung mit echten Daten.
+ 
+Schritt-für-Schritt
+Verbinde euren bestehenden ExchangeService mit dem neuen ExchangeRateService.
+Die Umrechnung soll nun den Wechselkurs verwenden, der von der API geliefert wird.
+Prüfe die Umrechnung mit verschiedenen Beträgen.
+Beispiele:
+100 EUR → USD
+
+50 EUR → USD
+
+200 EUR → USD
+Vergleiche die Ergebnisse mit einem Online-Währungsrechner.
+Überlege außerdem:
+Was passiert, wenn die API nicht erreichbar ist?
+Bereitet eure Anwendung darauf vor, später wieder auf feste Wechselkurse zurückfallen zu können.
+(Eine vollständige Fehlerbehandlung ist in dieser Aufgabe noch nicht notwendig.)
+ 
+Erwartetes Ergebnis
+Die Umrechnung verwendet Daten aus der API.
+Der Wechselkurs wird nicht mehr fest im Code hinterlegt.
+Die Anwendung liefert nachvollziehbare Ergebnisse.
+ 
+Feature Branch
+feature/api-conversion
+ 
+Abgabe
+Link zum Merge Request
+Aufgabenlösung hinzufügen
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Bisher wurden keine Aufgaben abgegeben
+Bewertungsstatus
+Nicht bewertet
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+FPJ 
+/Woche 4 
+/4.8 Klassendiagramm aktualisieren 
+4.8 Klassendiagramm aktualisieren
+Abschlussbedingungen
+Ziel
+Ich kann Modelle anpassen.
+ 
+Schritt-für-Schritt
+Aktualisiere Klassendiagramm.
+Berücksichtige API Klassen.
+Speichere Diagramm im docs Ordner.
+Feature Branch:
+feature/update-uml
+Commit erstellen.
+Merge Request erstellen.
+Review durchführen lassen.
+Merge durchführen.
+ 
+Abgabe
+Link zum Merge Request
+Aufgabenlösung hinzufügen
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Bisher wurden keine Aufgaben abgegeben
+Bewertungsstatus
+Nicht bewertet
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+FPJ 
+/Woche 4 
+/4.9 ER Diagramm aktualisieren 
+4.9 ER Diagramm aktualisieren
+Abschlussbedingungen
+Ziel
+Ich kann Datenmodell anpassen.
+ 
+Schritt-für-Schritt
+Überarbeite ER Diagramm.
+Speichere Diagramm im docs Ordner.
+Feature Branch:
+feature/update-er
+Commit erstellen.
+Merge Request erstellen.
+Review durchführen lassen.
+Merge durchführen.
+ 
+Abgabe
+Link zum Merge Request
+Aufgabenlösung hinzufügen
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Bisher wurden keine Aufgaben abgegeben
+Bewertungsstatus
+Nicht bewertet
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+FPJ 
+/Woche 5 
+/1. Überblick & Lernziele 
+1. Überblick & Lernziele
+Abschlussbedingungen
+In Woche 5 lernst du, wie Software getestet wird.
+Tests prüfen, ob ein Programm korrekt funktioniert.
+Tests helfen dabei:
+Fehler zu erkennen
+Code sicher zu verändern
+Qualität zu verbessern
+Du schreibst automatisierte Tests für zentrale Funktionen deiner Anwendung.
+Zum Beispiel:
+Geld hinzufügen
+Währungen umrechnen
+Benutzer erstellen
+Die Tests werden mit JUnit erstellt.
+JUnit ist ein Test-Framework für Java.
+Am Ende der Woche existieren Tests für wichtige Funktionen der Anwendung.
+ 
+Am Ende der Woche kann ich
+erklären, warum Tests wichtig sind
+einen Unit Test schreiben
+JUnit verwenden
+Testfälle definieren
+Ergebnisse überprüfen
+Fehler erkennen
+Code verbessern
+Zuletzt geändert: Dienstag, 14. April 2026, 14:19
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+ 
+FPJ 
+/Woche 5 
+/2.1 Grundlagen von Unit Tests 
+2.1 Grundlagen von Unit Tests
+Abschlussbedingungen
+Lernziele
+Am Ende kann ich:
+erklären, was ein Unit Test ist
+Testfälle formulieren
+erwartete Ergebnisse definieren
+Tests strukturiert schreiben
+ 
+1) Warum testen wir Software?
+Programme enthalten Fehler.
+Tests helfen:
+Fehler zu erkennen
+Fehler zu vermeiden
+Code zu prüfen
+Tests geben Sicherheit.
+ 
+2) Was ist ein Unit Test?
+Ein Unit Test testet eine einzelne Funktion.
+Beispiel:
+addMoney()
+Der Test prüft:
+funktioniert die Methode korrekt?
+ 
+3) Aufbau eines Tests
+Ein Test besteht aus:
+Vorbereitung
+Ausführung
+Überprüfung
+Beispiel:
+Betrag hinzufügen
+Erwartetes Ergebnis prüfen
+ 
+4) Beispiel Testfall
+Startwert:
+100 EUR
+Aktion:
++50 EUR
+Erwartetes Ergebnis:
+150 EUR
+ 
+5) Ziel
+Tests prüfen die Logik des Programms.
+Zuletzt geändert: Dienstag, 14. April 2026, 14:20
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+ 
+FPJ 
+/Woche 5 
+/2.2 JUnit verwenden 
+2.2 JUnit verwenden
+Abschlussbedingungen
+Lernziele 
+Am Ende kann ich:
+JUnit einrichten
+Testmethoden schreiben
+Ergebnisse prüfen
+Assertions verwenden
+ 
+1) JUnit
+JUnit ist ein Framework für Tests.
+Tests werden als Klassen geschrieben.
+ 
+2) Beispiel Test
+@Test
+void addMoneyTest() {
+
+Wallet wallet = new Wallet();
+
+wallet.addMoney("EUR", 100);
+
+assertEquals(100, wallet.getBalance("EUR"));
+
+}
+ 
+3) Assertion
+Assertions prüfen Ergebnisse.
+Beispiel:
+assertEquals
+ 
+4) Tests ausführen
+Tests können im Editor gestartet werden.
+Ergebnis:
+Test erfolgreich
+Test fehlgeschlagen
+ 
+5) Ziel
+Tests sollen Fehler sichtbar machen.
+Zuletzt geändert: Dienstag, 14. April 2026, 14:20
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+ 
+FPJ 
+/Woche 5 
+/4.1 JUnit einrichten 
+4.1 JUnit einrichten
+Abschlussbedingungen
+Ziel
+Ich kann ein Testframework einrichten.
+ 
+Schritt-für-Schritt
+JUnit im Projekt hinzufügen.
+Testklasse erstellen.
+Test ausführen.
+Feature Branch:
+feature/junit-setup
+Commit erstellen.
+Merge Request erstellen.
+Review durchführen lassen.
+Merge durchführen.
+ 
+Abgabe
+Link zum Merge Request
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Diese Aufgabe benötigt keine Online-Abgabe
+Bewertungsstatus
+Nicht bewertet
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+ 
+FPJ 
+/Woche 5 
+/4.2 Test für User erstellen 
+4.2 Test für User erstellen
+Abschlussbedingungen
+Ziel
+Ich kann Objekte testen.
+ 
+Schritt-für-Schritt
+Teste:
+User kann erstellt werden.
+Name wird gespeichert.
+Feature Branch:
+feature/test-user
+Commit erstellen.
+Merge Request erstellen.
+Review durchführen lassen.
+Merge durchführen.
+ 
+Abgabe
+Link zum Merge Request
+Aufgabenlösung hinzufügen
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Bisher wurden keine Aufgaben abgegeben
+Bewertungsstatus
+Nicht bewertet
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+FPJ 
+/Woche 5 
+/4.3 Test für Wallet erstellen 
+4.3 Test für Wallet erstellen
+Abschlussbedingungen
+Ziel
+Ich kann Geschäftslogik testen.
+ 
+Schritt-für-Schritt
+Teste:
+Wallet wird erstellt.
+Wallet ist nicht null.
+Feature Branch:
+feature/test-wallet
+Commit erstellen.
+Merge Request erstellen.
+Review durchführen lassen.
+Merge durchführen.
+ 
+Abgabe
+Link zum Merge Request
+Aufgabenlösung hinzufügen
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Bisher wurden keine Aufgaben abgegeben
+Bewertungsstatus
+Nicht bewertet
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+FPJ 
+/Woche 5 
+/4.4 Test für addMoney 
+4.4 Test für addMoney
+Abschlussbedingungen
+Ziel
+Ich kann Berechnungen testen.
+ 
+Schritt-für-Schritt
+Teste:
+Startwert 0
++100 EUR
+Erwartet:
+100 EUR
+Feature Branch:
+feature/test-add-money
+Commit erstellen.
+Merge Request erstellen.
+Review durchführen lassen.
+Merge durchführen.
+ 
+Abgabe
+Link zum Merge Request
+Aufgabenlösung hinzufügen
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Bisher wurden keine Aufgaben abgegeben
+Bewertungsstatus
+Nicht bewertet
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+ 
+FPJ 
+/Woche 5 
+/4.5 Test für Umrechnung 
+4.5 Test für Umrechnung
+Abschlussbedingungen
+Ziel
+Ich kann Umrechnung testen.
+ 
+Schritt-für-Schritt
+Teste:
+100 EUR → USD
+Erwarteter Wert > 0
+Feature Branch:
+feature/test-exchange
+Commit erstellen.
+Merge Request erstellen.
+Review durchführen lassen.
+Merge durchführen.
+ 
+Abgabe
+Link zum Merge Request
+Aufgabenlösung hinzufügen
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Bisher wurden keine Aufgaben abgegeben
+Bewertungsstatus
+Nicht bewertet
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+ 
+FPJ 
+/Woche 5 
+/4.6 Test für Datenbank Logik 
+4.6 Test für Datenbank Logik
+Abschlussbedingungen
+Ziel
+Ich kann Datenbanklogik prüfen.
+ 
+Schritt-für-Schritt
+Teste:
+User speichern
+User laden
+Feature Branch:
+feature/test-db
+Commit erstellen.
+Merge Request erstellen.
+Review durchführen lassen.
+Merge durchführen.
+ 
+Abgabe
+Link zum Merge Request
+Aufgabenlösung hinzufügen
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Bisher wurden keine Aufgaben abgegeben
+Bewertungsstatus
+Nicht bewertet
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+ 
+FPJ 
+/Woche 5 
+/4.7 Teststruktur verbessern 
+4.7 Teststruktur verbessern
+Abschlussbedingungen
+Ziel
+Ich kann Tests strukturieren.
+ 
+Schritt-für-Schritt
+Ordne Testklassen.
+Beispiel:
+UserTest
+WalletTest
+Feature Branch:
+feature/test-structure
+Commit erstellen.
+Merge Request erstellen.
+Review durchführen lassen.
+Merge durchführen.
+ 
+Abgabe
+Link zum Merge Request
+Aufgabenlösung hinzufügen
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Bisher wurden keine Aufgaben abgegeben
+Bewertungsstatus
+Nicht bewertet
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+ 
+FPJ 
+/Woche 5 
+/4.8 Tests ausführen 
+4.8 Tests ausführen
+Abschlussbedingungen
+Ziel
+Ich kann Testergebnisse prüfen.
+ 
+Schritt-für-Schritt
+Führe alle Tests aus.
+Alle Tests sollen erfolgreich sein.
+Screenshot erstellen:
+docs/test-results.png
+Feature Branch:
+feature/test-run
+Commit erstellen.
+Merge Request erstellen.
+Review durchführen lassen.
+Merge durchführen.
+ 
+Abgabe
+Link zum Merge Request
+Aufgabenlösung hinzufügen
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Bisher wurden keine Aufgaben abgegeben
+Bewertungsstatus
+Nicht bewertet
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+ 
+FPJ 
+/Abschluss Präsentation 
+Abschluss Präsentation
+Abschnittsübersicht
+Abschlusspräsentation 
+Aufgabe
+Fußbereich anzeigen
+Zum Hauptinhalt
+NikoMoodle 
+Startseite 
+Dashboard 
+Meine Kurse 
+Mitteilungsfenster mit 3 neuen Systemnachrichten anzeigen
+Mitteilungen
+ 
+Nutzermenü
+Kursindex schließen
+Optionen für den Kursindex
+ 
+Ausklappen
+Allgemeines 
+ 
+FPJ 
+/Abschluss Präsentation 
+/Abschlusspräsentation 
+Abschlusspräsentation
+Abschlussbedingungen
+Aufgabenstellung: Abschlusspräsentation zum Java-Projekt
+Zum Abschluss des Projekts stellt jede Zweiergruppe ihr Projekt in einer kurzen Präsentation vor.
+Ziel der Abschlusspräsentation ist es, dass ihr euer Projekt nachvollziehbar erklärt, eure wichtigsten Entscheidungen begründet und zeigen könnt, dass ihr eure eigene Umsetzung verstanden habt.
+Die Präsentation ist Teil der Bewertung und fließt mit 20 % in die Gesamtnote des Projekts ein.
+Rahmen der Präsentation
+Jede Zweiergruppe präsentiert insgesamt ca. 10 Minuten.
+Dabei soll sich die Redezeit möglichst gleichmäßig auf beide Gruppenmitglieder verteilen.
+Das bedeutet:
+• 
+Person 1 präsentiert ca. 5 Minuten
+• 
+Person 2 präsentiert ca. 5 Minuten
+Im Anschluss an die Präsentation findet ein kurzes Fachgespräch von ca. 5 Minuten statt.
+In diesem Fachgespräch stellen die Ausbilder Fragen zu eurem Projekt, eurer Umsetzung, eurem Code, eurer Datenbank und euren Entscheidungen.
+Vorbereitung
+Bereitet als Gruppe eine PowerPoint-Präsentation oder eine vergleichbare Präsentation vor.
+Die Präsentation soll euch dabei helfen, euer Projekt strukturiert vorzustellen. Achtet darauf, dass die Folien übersichtlich sind und nicht zu viel Text enthalten.
+Wichtig ist nicht, dass die Präsentation besonders aufwendig gestaltet ist. Entscheidend ist, dass ihr euer Projekt verständlich erklären könnt.
+Inhalt der Präsentation
+Eure Präsentation soll folgende Punkte enthalten:
+1. Aufgabe und Zielbeschreibung
+Beschreibt ausführlich, was die Aufgabe des Projekts war.
+Geht dabei darauf ein:
+• 
+Was sollte das Programm grundsätzlich können?
+• 
+Welche Anforderungen gab es?
+• 
+Welche Funktionen sollten umgesetzt werden?
+• 
+Welche Rolle spielen Benutzer, Wallets, Guthaben, Währungen, Datenbank und API?
+• 
+Was war das Ziel eurer Anwendung?
+Dieser Teil soll zeigen, dass ihr die Aufgabenstellung verstanden habt und erklären könnt, welches Problem eure Anwendung lösen soll.
+2. Vergleich von Soll-Zustand und Ist-Zustand
+Vergleicht, was laut Aufgabenstellung umgesetzt werden sollte, mit dem, was ihr tatsächlich umgesetzt habt.
+Beschreibt dabei ehrlich und nachvollziehbar:
+• 
+Welche Anforderungen habt ihr vollständig umgesetzt?
+• 
+Welche Anforderungen habt ihr teilweise umgesetzt?
+• 
+Welche Anforderungen fehlen eventuell noch?
+• 
+Gab es Funktionen, die anders umgesetzt wurden als ursprünglich geplant?
+• 
+Warum habt ihr bestimmte Dinge so umgesetzt?
+Es ist in Ordnung, wenn nicht alles perfekt oder vollständig ist. Wichtig ist, dass ihr euren Projektstand realistisch einschätzen und erklären könnt.
+3. Kurze Demo des Programms
+Zeigt kurz euer fertiges Programm.
+Die Demo soll einen Überblick darüber geben, wie eure Anwendung funktioniert.
+Mögliche Inhalte der Demo:
+• 
+Start des Programms
+• 
+Benutzer anlegen oder auswählen
+• 
+Guthaben anzeigen oder verwalten
+• 
+Währung umrechnen
+• 
+Daten speichern oder laden
+• 
+API-Funktion zeigen
+• 
+wichtige Menüpunkte erklären
+Die Demo soll kurz und gezielt sein. Zeigt die wichtigsten Funktionen, aber verliert euch nicht in zu vielen Details.
+4. Zwei interessante Code-Abschnitte
+Stellt zwei Code-Abschnitte aus eurem Projekt vor, die ihr besonders wichtig, interessant oder gelungen findet.
+Erklärt dabei:
+• 
+Was macht dieser Code?
+• 
+Warum ist dieser Abschnitt wichtig?
+• 
+Welche Logik steckt dahinter?
+• 
+Welche Klassen oder Methoden arbeiten hier zusammen?
+• 
+Gab es dabei besondere Schwierigkeiten?
+Die Code-Abschnitte müssen nicht besonders kompliziert sein. Wichtig ist, dass ihr erklären könnt, wie sie funktionieren.
+Mögliche Beispiele:
+• 
+Umrechnung von Währungen
+• 
+API-Anbindung
+• 
+Datenbankzugriff
+• 
+Speichern oder Laden von Daten
+• 
+Menülogik
+• 
+Benutzerverwaltung
+• 
+Wallet- oder Guthabenverwaltung
+5. Was ist uns schwergefallen?
+Beschreibt, welche Teile des Projekts für euch schwierig waren.
+Mögliche Punkte:
+• 
+Planung der Klassenstruktur
+• 
+Arbeit mit Git
+• 
+Zusammenarbeit im Team
+• 
+Datenbankanbindung
+• 
+SQL-Abfragen
+• 
+API-Anbindung
+• 
+Fehler finden und beheben
+• 
+sinnvolle Aufteilung der Aufgaben
+• 
+Verständnis bestimmter Java-Konzepte
+Wichtig ist, dass ihr nicht nur sagt, was schwer war, sondern auch kurz erklärt, wie ihr damit umgegangen seid.
+6. Was habe ich gelernt?
+Jede Person soll kurz erklären, was sie persönlich aus dem Projekt gelernt hat.
+Dabei könnt ihr fachliche und persönliche Lernpunkte nennen.
+Beispiele:
+• 
+Ich habe besser verstanden, wie Klassen zusammenarbeiten.
+• 
+Ich habe gelernt, wie man mit einer Datenbank aus Java heraus arbeitet.
+• 
+Ich habe gelernt, wie man Git in einem Teamprojekt nutzt.
+• 
+Ich habe gelernt, wie wichtig eine saubere Planung ist.
+• 
+Ich habe gelernt, Fehlermeldungen systematischer zu analysieren.
+• 
+Ich habe gelernt, meinen Code verständlicher zu strukturieren.
+Dieser Teil soll zeigen, dass ihr eure eigene Arbeit reflektieren könnt.
+Fachgespräch nach der Präsentation
+Nach der Präsentation findet ein kurzes Fachgespräch von ca. 5 Minuten statt.
+Dabei können Fragen zu folgenden Themen gestellt werden:
+• 
+Aufbau eures Projekts
+• 
+Klassen und Methoden
+• 
+Datenbankstruktur
+• 
+SQL-Abfragen
+• 
+API-Anbindung
+• 
+Git-Verlauf und Zusammenarbeit
+• 
+Probleme und Lösungswege
+• 
+einzelne Code-Stellen
+• 
+Entscheidungen bei der Umsetzung
+Beide Gruppenmitglieder sollten in der Lage sein, Fragen zum Projekt zu beantworten.
+Achtet deshalb darauf, dass beide Personen das gesamte Projekt grundsätzlich verstehen — auch wenn ihr euch die Aufgaben bei der Umsetzung aufgeteilt habt.
+Erwartung an die Gruppenarbeit
+Die Präsentation soll von beiden Gruppenmitgliedern gemeinsam gehalten werden.
+Beide Personen sollen aktiv sprechen und einen eigenen Teil übernehmen.
+Die Aufteilung könnt ihr selbst festlegen. Achtet aber darauf, dass beide ungefähr gleich viel präsentieren.
+Beispielhafte Aufteilung:
+• 
+Person 1: Aufgabe, Zielbeschreibung, Soll-Ist-Vergleich
+• 
+Person 2: Demo, Code-Abschnitte, Schwierigkeiten und Lernpunkte
+Oder:
+• 
+Person 1 erklärt einen Teil der Funktionen und einen Code-Abschnitt
+• 
+Person 2 erklärt die restlichen Funktionen, den zweiten Code-Abschnitt und die Reflexion
+Wichtig ist, dass die Präsentation als gemeinsame Gruppenleistung erkennbar ist.
+Hinweise zur Gestaltung
+Die Präsentation sollte klar und übersichtlich aufgebaut sein.
+Achtet auf:
+• 
+gut lesbare Schrift
+• 
+nicht zu viel Text pro Folie
+• 
+sinnvolle Screenshots oder Code-Ausschnitte
+• 
+klare Reihenfolge
+• 
+verständliche Sprache
+• 
+passende Aufteilung der Redeanteile
+Ihr dürft Stichpunkte verwenden. Die Folien sollen euch unterstützen, aber ihr sollt nicht einfach nur lange Texte ablesen.
+Möglicher Aufbau der Präsentation
+Ein möglicher Aufbau könnte so aussehen:
+1. 
+Titel / Projektname / Namen der Gruppenmitglieder
+2. 
+Aufgabe und Ziel des Projekts
+3. 
+Wichtigste Anforderungen
+4. 
+Soll-Ist-Vergleich
+5. 
+Kurze Demo des Programms
+6. 
+Interessanter Code-Abschnitt 1
+7. 
+Interessanter Code-Abschnitt 2
+8. 
+Schwierigkeiten im Projekt
+9. 
+Was haben wir gelernt?
+10. 
+Abschluss / kurze Zusammenfassung
+Dieser Aufbau ist ein Vorschlag. Ihr dürft die Präsentation auch anders strukturieren, solange alle geforderten Inhalte enthalten sind.
+Bewertung der Abschlusspräsentation
+Bewertet wird vor allem, ob ihr euer Projekt verständlich und nachvollziehbar erklären könnt.
+Wichtige Bewertungspunkte sind:
+• 
+klare und strukturierte Vorstellung des Projekts
+• 
+verständliche Erklärung der Aufgabe und Zielsetzung
+• 
+realistischer Vergleich von Soll- und Ist-Zustand
+• 
+sinnvolle und kurze Demo
+• 
+nachvollziehbare Erklärung von zwei Code-Abschnitten
+• 
+Reflexion über Schwierigkeiten und Lernfortschritt
+• 
+beide Gruppenmitglieder beteiligen sich aktiv
+• 
+Fragen im Fachgespräch können beantwortet werden
+Die Präsentation muss nicht perfekt sein. Entscheidend ist, dass ihr zeigen könnt, dass ihr euer Projekt verstanden habt und eure Umsetzung erklären könnt.
+Aufgabenlösung hinzufügen
+Abgabestatus
+Abgabestatus
+Abgabestatus
+Bisher wurden keine Aufgaben abgegeben
+Bewertungsstatus
+Nicht bewertet
+Zuletzt geändert
+-
+Abgabekommentare
+KommentareKommentare (0)
+Fußbereich anzeigen
