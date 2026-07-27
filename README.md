@@ -1,94 +1,192 @@
-# BO_AZ
-#test
-Namo Aziz Mouamen Boukay
+# Multi-Currency Wallet
 
+A Java-based terminal application for managing balances in multiple currencies.
+Users can create wallets, deposit money, and convert currencies using live exchange rates fetched from the internet.
+All data is permanently stored in a MySQL database.
 
-## Getting started
+---
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Features
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- Create and manage users
+- One wallet per user with a unique ID
+- Hold balances in multiple currencies simultaneously (EUR, USD, JPY, ...)
+- Deposit money and view balances
+- Convert currencies automatically — exchange rates are fetched live from [open.er-api.com](https://open.er-api.com)
+- All data permanently stored in MySQL
+- Transactions are logged
+- JUnit tests for core logic (Currency, ExchangeRateService)
 
-## Add your files
+---
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Requirements
 
+- Java 11 or higher
+- Maven 3.6 or higher
+- MySQL 8.0 or higher
+- Internet connection (for live exchange rates)
+
+---
+
+## Installation & Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://gitlab.com/it-ausbildung/javaprojekt2026/bo_az.git
+cd bo_az/multi-currency-wallet
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/it-ausbildung/javaprojekt2026/bo_az.git
-git branch -M main
-git push -uf origin main
+
+### 2. Set up the database
+
+Start MySQL and create the following tables:
+
+```sql
+CREATE DATABASE wallet_db;
+USE wallet_db;
+
+CREATE TABLE users (
+    id INT PRIMARY KEY,
+    name VARCHAR(100)
+);
+
+CREATE TABLE wallets (
+    id INT PRIMARY KEY,
+    user_id INT,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE TABLE currency_balances (
+    id INT PRIMARY KEY,
+    wallet_id INT,
+    currency_code VARCHAR(3),
+    amount DOUBLE,
+    FOREIGN KEY (wallet_id) REFERENCES wallets(id)
+);
+
+CREATE TABLE transactions (
+    id INT PRIMARY KEY,
+    wallet_id INT,
+    type VARCHAR(255),
+    from_currency VARCHAR(3),
+    to_currency VARCHAR(3),
+    amount DOUBLE,
+    created_at VARCHAR(50),
+    FOREIGN KEY (wallet_id) REFERENCES wallets(id)
+);
 ```
 
-## Integrate with your tools
+### 3. Configure the database connection
 
-* [Set up project integrations](https://gitlab.com/it-ausbildung/javaprojekt2026/bo_az/-/settings/integrations)
+Copy the example configuration file and rename it:
 
-## Collaborate with your team
+```bash
+cp src/main/resources/db.properties.example src/main/resources/db.properties
+```
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+Then fill in your MySQL credentials in `db.properties`:
 
-## Test and Deploy
+```properties
+db.url=jdbc:mysql://localhost:3306/wallet_db
+db.user=root
+db.password=yourPassword
+```
 
-Use the built-in continuous integration in GitLab.
+> `db.properties` is listed in `.gitignore` and will not be uploaded to the repository.
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+### 4. Build the project
 
-***
+```bash
+mvn clean install
+```
 
-# Editing this README
+### 5. Run the application
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+```bash
+mvn exec:java -Dexec.mainClass="wallet.app.Main"
+```
 
-## Suggestions for a good README
+Or directly in Eclipse: `Main.java` → Run As → Java Application
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+---
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+After startup the menu appears in the terminal:
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+```
+1 Create user
+2 Get user data
+3 Add money
+4 Show balances
+5 Convert currency
+0 Exit
+command:
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+**Example workflow:**
+1. Option `1` → enter name → user and wallet are created
+2. Option `3` → enter name, currency (e.g. `EUR`), amount → money is saved
+3. Option `4` → enter name → all balances are displayed
+4. Option `5` → enter name, source currency, target currency, amount → exchange rate is fetched automatically from the API
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+---
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## Project Structure
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+```
+multi-currency-wallet/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── wallet/
+│   │   │       ├── app/          → Main.java (entry point)
+│   │   │       ├── database/     → DatabaseConnection.java
+│   │   │       ├── model/        → User, Wallet, Currency, CurrencyBalance, Transaction, ExchangeRate
+│   │   │       ├── repository/   → UserRepository, WalletRepository, CurrencyBalanceRepository, TransactionRepository
+│   │   │       ├── service/      → UserService, WalletService, ExchangeRateService, ExchangeService
+│   │   │       └── ui/           → ConsoleMenu.java
+│   │   └── resources/
+│   │       └── db.properties.example
+│   └── test/
+│       └── java/wallet/service/
+│           └── ExchangeRateServiceTest.java
+├── pom.xml
+├── ER-Diagramm.drawio
+├── Klassendiagramm.drawio
+└── README.md
+```
 
-## License
-For open source projects, say how it is licensed.
+---
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## Technologies
+
+| Technology | Purpose |
+|---|---|
+| Java 11+ | Programming language |
+| Maven | Build tool & dependency management |
+| MySQL 8.0 | Database |
+| JDBC | Database connection from Java |
+| Jackson | JSON parsing for API response |
+| JUnit 5 | Unit tests |
+| open.er-api.com | Live exchange rates (REST API) |
+| GitLab | Version control |
+
+---
+
+## Running Tests
+
+```bash
+mvn test
+```
+
+The tests verify:
+- `Currency.equals()` — comparison of currency objects
+- `ExchangeRateService.getRate()` — live rate fetched from the API
+
+---
+
+## Authors
+
+**Mouamen Boukay** & **Namo Aziz**
+FPJ / FIA Java Project 2026 — Stiftung Nikolauspflege
