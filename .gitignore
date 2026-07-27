@@ -1,3 +1,6 @@
-klassendiagramm.docx
-ERDiagramm
-/.metadata/
+.metadata/
+.settings/
+.classpath
+.project
+target/
+db.properties
